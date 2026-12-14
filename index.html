@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Lottery — Daily 4:00 PM IST Draw</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1f123d 0%, #0b0714 55%, #07050c 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(120deg, #f59e0b 0%, #fbbf24 45%, #fde047 100%);
+      color: #140b24;
+      padding: 26px 18px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.22);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 26px auto;
+      padding: 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: rgba(22, 15, 41, 0.92);
+      border: 1px solid #2e2152;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #f59e0b;
+    }
+
+    .prize-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      color: #140b24;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .prize-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .timer-box {
+      background: linear-gradient(135deg, rgba(38, 22, 74, 0.95), rgba(18, 12, 34, 0.95));
+      border: 1px solid #fbbf24;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.14);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 9px;
+      border-radius: 10px;
+      border: 1px solid #3b2a68;
+      font-size: 15px;
+    }
+
+    input, select {
+      background: #0d0818;
+      color: #f8fafc;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18);
+    }
+
+    button {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #ffffff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #241744;
+      color: #fde047;
+      border: 1px solid #4c3682;
+      box-shadow: none;
+    }
+
+    .ticket-chip {
+      background: #0d0818;
+      border: 1px dashed #2dd4bf;
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-top: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-box {
+      background: #0d0818;
+      border: 1px solid #2e2152;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: #2dd4bf;
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #2b1e4d;
+      padding: 11px 9px;
+      text-align: left;
+    }
+
+    th {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #a79ec2;
+      margin-top: 6px;
+    }
+
+    .msg-info {
+      font-size: 13px;
+      color: #2dd4bf;
+      margin-top: 8px;
+    }
+
+    .msg-err {
+      font-size: 13px;
+      color: #fb7185;
+      margin-top: 8px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #a79ec2;
+      font-size: 13px;
+      border-top: 1px solid #241842;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>INDIA LOTTERY</h1>
+    <p>Ticket Price: ₹99 Only | Daily 4:00 PM IST Random Draw | 24-Hour Auto Refresh</p>
+  </header>
+
+  <div class="container">
+    <div class="timer-box">
+      <div>
+        Active 24h Batch: <strong id="batchCode">--</strong> |
+        Current Batch Ticket Pool: <strong id="poolCount">0</strong> |
+        Next 4:00 PM IST Draw In: <strong id="drawTimer">--:--:--</strong>
+      </div>
+      <div class="note">One-time signup per mobile or Gmail. Login anytime to view your complete ticket &amp; prize history.</div>
+    </div>
+
+    <!-- Customer Auth Panel (Login / One-Time Signup / Forgot Password) -->
+    <div id="authSection" class="card" style="max-width: 540px; margin: 0 auto 26px;">
+      <div style="display:flex; gap:8px;">
+        <button id="tabLoginBtn" class="btn-secondary" onclick="switchAuthTab('login')">Login</button>
+        <button id="tabSignupBtn" class="btn-secondary" onclick="switchAuthTab('signup')">Sign Up</button>
+        <button id="tabForgotBtn" class="btn-secondary" onclick="switchAuthTab('forgot')">Forgot Password</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="loginForm" style="margin-top: 14px;">
+        <h3>Customer Login</h3>
+        <input id="loginId" type="text" placeholder="Mobile Number or Gmail ID" oninput="checkExistingIdentifier('login')" />
+        <input id="loginPass" type="password" placeholder="Enter Password" />
+        <button onclick="handleLogin()">Login to My Account</button>
+        <p class="note">Enter your registered mobile number or Gmail ID and password to access your saved history.</p>
+        <div id="loginMsg"></div>
+      </div>
+
+      <!-- One-Time Signup Form -->
+      <div id="signupForm" class="hidden" style="margin-top: 14px;">
+        <h3>Create Account (One-Time per Mobile / Gmail)</h3>
+        <input id="signupName" type="text" placeholder="Full Name" />
+        <input id="signupId" type="text" placeholder="Mobile Number or Gmail ID" oninput="checkExistingIdentifier('signup')" />
+        <input id="signupPass" type="password" placeholder="Create Password (min 6 chars)" />
+        <button onclick="handleSignup()">Complete One-Time Sign Up</button>
+        <p class="note">Each mobile number or Gmail ID can sign up only once. If already registered, you will be switched to Login.</p>
+        <div id="signupMsg"></div>
+      </div>
+
+      <!-- Forgot Password & Update Form -->
+      <div id="forgotForm" class="hidden" style="margin-top: 14px;">
+        <h3>Forgot Password &amp; Update</h3>
+        <input id="forgotId" type="text" placeholder="Registered Mobile Number or Gmail ID" />
+        <input id="forgotName" type="text" placeholder="Registered Full Name (Verification)" />
+        <input id="newPass" type="password" placeholder="Enter New Password (min 6 chars)" />
+        <input id="confirmNewPass" type="password" placeholder="Confirm New Password" />
+        <button onclick="handleForgotPasswordUpdate()">Verify &amp; Update Password</button>
+        <div id="forgotMsg"></div>
+      </div>
+    </div>
+
+    <!-- Logged-In Customer Workspace -->
+    <div id="userWorkspace" class="hidden">
+      <div class="card" style="margin-bottom: 24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="margin:0;">Welcome, <span id="activeUserName" style="color:#fde047;">--</span></h2>
+            <div class="note">Account ID: <strong id="activeUserId">--</strong></div>
+          </div>
+          <button class="btn-secondary" style="width:auto; padding:10px 18px;" onclick="handleLogout()">Logout</button>
+        </div>
+
+        <div class="grid" style="margin-top: 16px; margin-bottom: 0;">
+          <div class="stat-box">
+            <div class="note" style="margin:0;">Total Tickets Bought (All Time)</div>
+            <div id="statTotalTickets" class="stat-num">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="note" style="margin:0;">Total Amount Spent</div>
+            <div id="statTotalSpent" class="stat-num" style="color:#fde047;">₹0</div>
+          </div>
+          <div class="stat-box">
+            <div class="note" style="margin:0;">Total Prizes Won (All Time)</div>
+            <div id="statTotalPrizes" class="stat-num" style="color:#fb7185;">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buy Random Ticket Section -->
+      <div class="grid">
+        <div class="card">
+          <h3>Buy Random Ticket / Token (₹99 Each)</h3>
+          <input id="ticketQty" type="number" min="1" max="50" value="1" oninput="updateTotal()" />
+          <p>Total Payable: <strong id="totalAmount">₹99</strong></p>
+          <button onclick="buyRandomTickets()">Pay ₹99 &amp; Generate Random Ticket</button>
+          <p class="note">Demo Payment: Unique random ticket numbers are added to your permanent account history.</p>
+        </div>
+
+        <div class="card">
+          <h3>Current 24h Batch Tickets</h3>
+          <div id="currentBatchTicketsBox"><p class="note">No tickets bought in the current 24-hour cycle yet.</p></div>
+        </div>
+      </div>
+
+      <!-- User's Complete Ticket & Prize History -->
+      <div class="grid">
+        <div class="card">
+          <h3>My Complete Ticket Purchase History</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Date / Batch</th>
+                <th>Ticket No.</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="userTicketHistoryBody">
+              <tr><td colspan="3" style="text-align:center; color:#a79ec2;">No tickets purchased yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>My Complete Won Prizes History</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Date / Batch</th>
+                <th>Position</th>
+                <th>Prize Won</th>
+                <th>Ticket No.</th>
+              </tr>
+            </thead>
+            <tbody id="userPrizeHistoryBody">
+              <tr><td colspan="4" style="text-align:center; color:#a79ec2;">No prizes won yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Prizes Section -->
+    <h2>Daily 6-Prize Lineup</h2>
+    <div class="grid">
+      <div class="card"><span class="prize-badge">1st Prize</span><div class="prize-val">₹30,00,000</div></div>
+      <div class="card"><span class="prize-badge">2nd Prize</span><div class="prize-val">THAR ROX</div></div>
+      <div class="card"><span class="prize-badge">3rd Prize</span><div class="prize-val">Maruti Suzuki Swift</div></div>
+      <div class="card"><span class="prize-badge">4th Prize</span><div class="prize-val">₹7,00,000</div></div>
+      <div class="card"><span class="prize-badge">5th Prize</span><div class="prize-val">₹4,00,000</div></div>
+      <div class="card"><span class="prize-badge">6th Prize</span><div class="prize-val">₹2,00,000</div></div>
+    </div>
+
+    <!-- Daily 4:00 PM Winner Chart -->
+    <div class="card" style="margin-top: 24px;">
+      <h3>Daily 4:00 PM Winner Chart (Winner Name &amp; Prize)</h3>
+      <p class="note">Every day at 4:00 PM IST, up to 6 random winners are selected from purchased tickets and displayed below.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Position</th>
+            <th>Winner Name</th>
+            <th>Prize Won</th>
+            <th>Winning Ticket No.</th>
+          </tr>
+        </thead>
+        <tbody id="dailyWinnerChartBody">
+          <tr><td colspan="4" style="text-align:center; color:#a79ec2;">Waiting for the 4:00 PM IST random draw...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Past Winners History -->
+    <div class="card" style="margin-top: 24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h3 style="margin:0;">Past Winners History</h3>
+          <p class="note" style="margin:4px 0 0;">View previous draw winners, prizes, and winning ticket numbers.</p>
+        </div>
+        <select id="historyBatchFilter" onchange="renderWinnerChartAndHistory()" style="width:auto; min-width:200px;">
+          <option value="ALL">All Past Dates</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Date / Batch</th>
+            <th>Winner Name</th>
+            <th>Prize Won</th>
+            <th>Position</th>
+            <th>Ticket No.</th>
+          </tr>
+        </thead>
+        <tbody id="pastWinnersHistoryBody">
+          <tr><td colspan="5" style="text-align:center; color:#a79ec2;">No past winner history available yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Key Features Section -->
+    <div class="card" style="margin-top: 24px;">
+      <h3>Key Features of India Lottery</h3>
+      <div class="grid" style="margin-top: 12px; margin-bottom: 0;">
+        <div class="card">
+          <strong>₹99 Ticket Rate</strong>
+          <p class="note">Every token/ticket is priced at ₹99 for accessible participation.</p>
+        </div>
+        <div class="card">
+          <strong>Instant Random Ticket</strong>
+          <p class="note">A unique random ticket number is generated right after payment.</p>
+        </div>
+        <div class="card">
+          <strong>24-Hour Refresh</strong>
+          <p class="note">A fresh ticket batch starts automatically every 24 hours.</p>
+        </div>
+        <div class="card">
+          <strong>6 Random Winners at 4:00 PM</strong>
+          <p class="note">Winners are selected randomly from purchased tickets at 4:00 PM IST.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Reviews Section -->
+    <div class="card" style="margin-top: 24px;">
+      <h3>User Reviews</h3>
+      <div class="grid" style="margin-top: 12px; margin-bottom: 0;">
+        <div class="card">
+          <strong>Rahul Sharma (Jaipur) ★★★★★</strong>
+          <p class="note">"Buying a ticket for ₹99 is super easy. I received a unique random ticket number right away, and the 4:00 PM result showed up on time."</p>
+        </div>
+        <div class="card">
+          <strong>Priya Verma (Lucknow) ★★★★★</strong>
+          <p class="note">"The 24-hour refresh cycle and clear 1st to 6th prize structure are easy to follow, and the page runs smoothly on mobile."</p>
+        </div>
+        <div class="card">
+          <strong>Amit Patel (Ahmedabad) ★★★★★</strong>
+          <p class="note">"The process is straightforward with instant random tickets and an easy way to browse past winner history."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terms & Rules Section -->
+    <div class="card" style="margin-top: 24px;">
+      <h3>Terms &amp; Rules</h3>
+      <ul style="line-height: 1.8; color: #cbd5e1; padding-left: 20px; margin-top: 10px;">
+        <li><strong>Ticket Rate (₹99):</strong> Each ticket/token costs ₹99 and assigns a unique random ticket number upon payment confirmation.</li>
+        <li><strong>One-Time Registration:</strong> Each mobile number or Gmail ID can register once; re-entering an existing ID directs to login.</li>
+        <li><strong>24-Hour Refresh Cycle:</strong> The active draw ticket batch refreshes every 24 hours while your personal purchase and prize history stays saved.</li>
+        <li><strong>Daily 4:00 PM IST Draw:</strong> Random winners are selected from the active batch ticket pool every day at 4:00 PM IST.</li>
+        <li><strong>Prize Tiers:</strong> Draws cover 1st Prize (₹30,00,000), 2nd Prize (THAR ROX), 3rd Prize (Maruti Suzuki Swift), 4th Prize (₹7,00,000), 5th Prize (₹4,00,000), and 6th Prize (₹2,00,000).</li>
+        <li><strong>Separate Admin Access:</strong> Administrative controls are kept separate; there is no admin login on this customer site.</li>
+        <li><strong>Demo Notice:</strong> This is a demonstration build; verify applicable legal, tax, and payment requirements before going live.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>India Lottery — Demo Platform</footer>
+
+  <script>
+    const TICKET_PRICE = 99;
+    const PRIZES = [
+      { rank: "1st Prize", prize: "₹30,00,000" },
+      { rank: "2nd Prize", prize: "THAR ROX" },
+      { rank: "3rd Prize", prize: "Maruti Suzuki Swift" },
+      { rank: "4th Prize", prize: "₹7,00,000" },
+      { rank: "5th Prize", prize: "₹4,00,000" },
+      { rank: "6th Prize", prize: "₹2,00,000" }
+    ];
+
+    function normalizeIdentifier(val) {
+      return (val || "").trim().toLowerCase();
+    }
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem("il_users") || "[]");
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem("il_users", JSON.stringify(users));
+    }
+
+    function getSessionUserId() {
+      return sessionStorage.getItem("il_current_user_id") || "";
+    }
+
+    function setSessionUserId(userId) {
+      if (userId) sessionStorage.setItem("il_current_user_id", userId);
+      else sessionStorage.removeItem("il_current_user_id");
+    }
+
+    function getCurrentUser() {
+      const uid = getSessionUserId();
+      if (!uid) return null;
+      return getUsers().find(u => u.id === uid) || null;
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById("loginForm").classList.toggle("hidden", tab !== "login");
+      document.getElementById("signupForm").classList.toggle("hidden", tab !== "signup");
+      document.getElementById("forgotForm").classList.toggle("hidden", tab !== "forgot");
+      document.getElementById("loginMsg").innerHTML = "";
+      document.getElementById("signupMsg").innerHTML = "";
+      document.getElementById("forgotMsg").innerHTML = "";
+    }
+
+    function checkExistingIdentifier(source) {
+      const rawVal = source === "signup"
+        ? document.getElementById("signupId").value
+        : document.getElementById("loginId").value;
+      const norm = normalizeIdentifier(rawVal);
+      if (!norm) return;
+
+      const exists = getUsers().some(u => u.identifier === norm);
+      if (exists && source === "signup") {
+        switchAuthTab("login");
+        document.getElementById("loginId").value = rawVal.trim();
+        document.getElementById("loginMsg").innerHTML =
+          `<div class="msg-info">This mobile/Gmail is already registered. Please enter your password to login.</div>`;
+      } else if (exists && source === "login") {
+        document.getElementById("loginMsg").innerHTML =
+          `<div class="msg-info">Account found! Enter your password to login.</div>`;
+      }
+    }
+
+    function handleSignup() {
+      const name = document.getElementById("signupName").value.trim();
+      const rawId = document.getElementById("signupId").value.trim();
+      const password = document.getElementById("signupPass").value;
+      const normId = normalizeIdentifier(rawId);
+
+      if (!name || !normId || password.length < 6) {
+        document.getElementById("signupMsg").innerHTML =
+          `<div class="msg-err">Please fill name, valid mobile/Gmail, and password (at least 6 characters).</div>`;
+        return;
+      }
+
+      const users = getUsers();
+      const alreadyExists = users.some(u => u.identifier === normId);
+
+      if (alreadyExists) {
+        switchAuthTab("login");
+        document.getElementById("loginId").value = rawId;
+        document.getElementById("loginMsg").innerHTML =
+          `<div class="msg-err">You have already signed up with this mobile/Gmail. Please login instead.</div>`;
+        return;
+      }
+
+      const newUser = {
+        id: "USR-" + Date.now().toString(36).toUpperCase(),
+        name,
+        identifier: normId,
+        displayId: rawId,
+        password,
+        tickets: [],
+        prizes: []
+      };
+
+      users.push(newUser);
+      saveUsers(users);
+      setSessionUserId(newUser.id);
+      syncAuthUI();
+    }
+
+    function handleLogin() {
+      const normId = normalizeIdentifier(document.getElementById("loginId").value);
+      const password = document.getElementById("loginPass").value;
+
+      const user = getUsers().find(u => u.identifier === normId);
+      if (!user) {
+        document.getElementById("loginMsg").innerHTML =
+          `<div class="msg-err">No account found with this mobile/Gmail. Please sign up first.</div>`;
+        return;
+      }
+
+      if (user.password !== password) {
+        document.getElementById("loginMsg").innerHTML =
+          `<div class="msg-err">Incorrect password. You can use "Forgot Password" to reset and update it.</div>`;
+        return;
+      }
+
+      setSessionUserId(user.id);
+      syncAuthUI();
+    }
+
+    function handleForgotPasswordUpdate() {
+      const normId = normalizeIdentifier(document.getElementById("forgotId").value);
+      const name = document.getElementById("forgotName").value.trim().toLowerCase();
+      const newPass = document.getElementById("newPass").value;
+      const confirmPass = document.getElementById("confirmNewPass").value;
+
+      if (!normId || !name) {
+        document.getElementById("forgotMsg").innerHTML =
+          `<div class="msg-err">Please enter your registered mobile/Gmail and full name.</div>`;
+        return;
+      }
+
+      if (newPass.length < 6 || newPass !== confirmPass) {
+        document.getElementById("forgotMsg").innerHTML =
+          `<div class="msg-err">New password must be at least 6 characters and match confirmation.</div>`;
+        return;
+      }
+
+      const users = getUsers();
+      const idx = users.findIndex(u => u.identifier === normId && u.name.toLowerCase() === name);
+      if (idx === -1) {
+        document.getElementById("forgotMsg").innerHTML =
+          `<div class="msg-err">Account details did not match. Please check your mobile/Gmail and full name.</div>`;
+        return;
+      }
+
+      users[idx].password = newPass;
+      saveUsers(users);
+
+      document.getElementById("forgotMsg").innerHTML =
+        `<div class="msg-info">Password updated successfully! Switching to Login...</div>`;
+
+      setTimeout(() => {
+        switchAuthTab("login");
+        document.getElementById("loginId").value = users[idx].displayId || users[idx].identifier;
+        document.getElementById("loginMsg").innerHTML =
+          `<div class="msg-info">Password updated. Please login with your new password.</div>`;
+      }, 900);
+    }
+
+    function handleLogout() {
+      setSessionUserId("");
+      syncAuthUI();
+    }
+
+    function syncAuthUI() {
+      const user = getCurrentUser();
+      const authSection = document.getElementById("authSection");
+      const workspace = document.getElementById("userWorkspace");
+
+      if (!user) {
+        authSection.classList.remove("hidden");
+        workspace.classList.add("hidden");
+        return;
+      }
+
+      authSection.classList.add("hidden");
+      workspace.classList.remove("hidden");
+      document.getElementById("activeUserName").innerText = user.name;
+      document.getElementById("activeUserId").innerText = user.displayId || user.identifier;
+      renderUserWorkspace();
+    }
+
+    function secureRandomInt(maxExclusive) {
+      const arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      return arr[0] % maxExclusive;
+    }
+
+    function getISTDateString() {
+      return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+    }
+
+    function ensureCurrentBatch() {
+      const todayBatch = getISTDateString();
+      const savedBatch = localStorage.getItem("il_active_batch");
+      if (savedBatch !== todayBatch) {
+        localStorage.setItem("il_active_batch", todayBatch);
+        localStorage.setItem("il_tickets", JSON.stringify([]));
+      }
+      document.getElementById("batchCode").innerText = todayBatch;
+      return todayBatch;
+    }
+
+    function updateTotal() {
+      const qty = Math.max(1, parseInt(document.getElementById("ticketQty").value || "1", 10));
+      document.getElementById("totalAmount").innerText = "₹" + (qty * TICKET_PRICE);
+    }
+
+    function generateRandomTicketNumber(batchCode, existingSet) {
+      const cleanDate = batchCode.replace(/-/g, "");
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const arr = new Uint32Array(8);
+      let num = "";
+      do {
+        crypto.getRandomValues(arr);
+        let code = "";
+        for (let i = 0; i < 8; i++) {
+          code += chars[arr[i] % chars.length];
+        }
+        num = `IL-${cleanDate}-${code}`;
+      } while (existingSet.has(num));
+      existingSet.add(num);
+      return num;
+    }
+
+    function buyRandomTickets() {
+      const user = getCurrentUser();
+      if (!user) {
+        alert("Please login first to buy tickets.");
+        return;
+      }
+
+      const batch = ensureCurrentBatch();
+      const qty = Math.max(1, parseInt(document.getElementById("ticketQty").value || "1", 10));
+
+      const batchTickets = JSON.parse(localStorage.getItem("il_tickets") || "[]");
+      const allTicketsGlobal = JSON.parse(localStorage.getItem("il_all_tickets_ever") || "[]");
+      const existingSet = new Set([
+        ...batchTickets.map(t => t.ticketNumber),
+        ...allTicketsGlobal.map(t => t.ticketNumber)
+      ]);
+
+      const users = getUsers();
+      const uIdx = users.findIndex(u => u.id === user.id);
+      if (uIdx === -1) return;
+      users[uIdx].tickets = users[uIdx].tickets || [];
+
+      for (let i = 0; i < qty; i++) {
+        const ticketRecord = {
+          userId: user.id,
+          ticketNumber: generateRandomTicketNumber(batch, existingSet),
+          customerName: user.name,
+          contact: user.displayId || user.identifier,
+          amount: TICKET_PRICE,
+          batch,
+          createdAt: new Date().toISOString()
+        };
+        batchTickets.push(ticketRecord);
+        allTicketsGlobal.push(ticketRecord);
+        users[uIdx].tickets.push(ticketRecord);
+      }
+
+      localStorage.setItem("il_tickets", JSON.stringify(batchTickets));
+      localStorage.setItem("il_all_tickets_ever", JSON.stringify(allTicketsGlobal));
+      saveUsers(users);
+
+      renderPoolCount();
+      renderUserWorkspace();
+      alert(`Payment of ₹${qty * TICKET_PRICE} confirmed! ${qty} random unique ticket(s) added to your history.`);
+    }
+
+    function renderPoolCount() {
+      const batchTickets = JSON.parse(localStorage.getItem("il_tickets") || "[]");
+      document.getElementById("poolCount").innerText = batchTickets.length;
+    }
+
+    function renderUserWorkspace() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const batch = ensureCurrentBatch();
+      const tickets = user.tickets || [];
+      const prizes = user.prizes || [];
+      const totalSpent = tickets.reduce((sum, t) => sum + (Number(t.amount) || TICKET_PRICE), 0);
+
+      document.getElementById("statTotalTickets").innerText = tickets.length;
+      document.getElementById("statTotalSpent").innerText = "₹" + totalSpent;
+      document.getElementById("statTotalPrizes").innerText = prizes.length;
+
+      const currentBatchMine = tickets.filter(t => t.batch === batch);
+      const currBox = document.getElementById("currentBatchTicketsBox");
+      if (!currentBatchMine.length) {
+        currBox.innerHTML = `<p class="note">No tickets bought in the current 24-hour cycle yet.</p>`;
+      } else {
+        currBox.innerHTML = currentBatchMine.slice().reverse().map(t => `
+          <div class="ticket-chip">
+            <div>
+              <strong>${t.ticketNumber}</strong><br/>
+              <span class="note">Batch ${t.batch} • ₹${t.amount} Paid</span>
+            </div>
+            <span style="color:#2dd4bf; font-weight:700;">ACTIVE</span>
+          </div>
+        `).join("");
+      }
+
+      const tBody = document.getElementById("userTicketHistoryBody");
+      if (!tickets.length) {
+        tBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#a79ec2;">No tickets purchased yet.</td></tr>`;
+      } else {
+        tBody.innerHTML = tickets.slice().reverse().map(t => `
+          <tr>
+            <td>${t.batch}</td>
+            <td><code>${t.ticketNumber}</code></td>
+            <td>₹${t.amount}</td>
+          </tr>
+        `).join("");
+      }
+
+      const pBody = document.getElementById("userPrizeHistoryBody");
+      if (!prizes.length) {
+        pBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#a79ec2;">No prizes won yet.</td></tr>`;
+      } else {
+        pBody.innerHTML = prizes.slice().reverse().map(p => `
+          <tr>
+            <td>${p.batch}</td>
+            <td><strong>${p.rank}</strong></td>
+            <td><strong style="color:#2dd4bf;">${p.prize}</strong></td>
+            <td><code>${p.ticketNumber}</code></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function pickSixRandomWinnersFromSoldPool(soldTickets, batchCode) {
+      const pool = [...soldTickets];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      const winners = [];
+      for (let i = 0; i < PRIZES.length && pool.length > 0; i++) {
+        const chosen = pool.pop();
+        winners.push({
+          userId: chosen.userId || "",
+          rank: PRIZES[i].rank,
+          prize: PRIZES[i].prize,
+          ticketNumber: chosen.ticketNumber,
+          customerName: chosen.customerName,
+          batch: batchCode,
+          announcedAt: new Date().toISOString()
+        });
+      }
+      return winners;
+    }
+
+    function recordWinnersInUserProfiles(winnersList) {
+      if (!winnersList.length) return;
+      const users = getUsers();
+      let changed = false;
+
+      for (const w of winnersList) {
+        const idx = users.findIndex(u =>
+          (w.userId && u.id === w.userId) ||
+          (u.name && u.name.toLowerCase() === (w.customerName || "").toLowerCase())
+        );
+        if (idx !== -1) {
+          users[idx].prizes = users[idx].prizes || [];
+          const alreadyRecorded = users[idx].prizes.some(
+            existing => existing.batch === w.batch && existing.ticketNumber === w.ticketNumber && existing.rank === w.rank
+          );
+          if (!alreadyRecorded) {
+            users[idx].prizes.push(w);
+            changed = true;
+          }
+        }
+      }
+
+      if (changed) saveUsers(users);
+    }
+
+    function saveWinnersToHistory(batchCode, winnersList) {
+      const history = JSON.parse(localStorage.getItem("il_winners_history") || "{}");
+      history[batchCode] = winnersList;
+      localStorage.setItem("il_winners_history", JSON.stringify(history));
+      localStorage.setItem("il_drawn_batch", batchCode);
+      recordWinnersInUserProfiles(winnersList);
+    }
+
+    function runRandomDrawIfDue() {
+      const now = new Date();
+      const istNow = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+      const batch = ensureCurrentBatch();
+      const drawnBatch = localStorage.getItem("il_drawn_batch");
+
+      if (istNow.getHours() >= 16 && drawnBatch !== batch) {
+        const soldTickets = JSON.parse(localStorage.getItem("il_tickets") || "[]");
+        if (soldTickets.length > 0) {
+          const winners = pickSixRandomWinnersFromSoldPool(soldTickets, batch);
+          saveWinnersToHistory(batch, winners);
+        }
+      }
+
+      const history = JSON.parse(localStorage.getItem("il_winners_history") || "{}");
+      for (const b of Object.keys(history)) {
+        recordWinnersInUserProfiles(history[b]);
+      }
+
+      renderWinnerChartAndHistory();
+      renderUserWorkspace();
+    }
+
+    function renderWinnerChartAndHistory() {
+      const history = JSON.parse(localStorage.getItem("il_winners_history") || "{}");
+      const batches = Object.keys(history).sort().reverse();
+
+      const chartBody = document.getElementById("dailyWinnerChartBody");
+      const historyBody = document.getElementById("pastWinnersHistoryBody");
+      const filterSelect = document.getElementById("historyBatchFilter");
+
+      const latestBatch = batches[0];
+      const latestWinners = latestBatch ? history[latestBatch] : [];
+
+      if (!latestWinners.length) {
+        chartBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#a79ec2;">Waiting for the 4:00 PM IST random draw from purchased tickets...</td></tr>`;
+      } else {
+        chartBody.innerHTML = latestWinners.map(w => `
+          <tr>
+            <td><strong>${w.rank}</strong></td>
+            <td><strong style="color:#fde047;">${w.customerName}</strong></td>
+            <td><span style="color:#2dd4bf; font-weight:700;">${w.prize}</span></td>
+            <td><code>${w.ticketNumber}</code></td>
+          </tr>
+        `).join("");
+      }
+
+      const currentFilter = filterSelect.value || "ALL";
+      filterSelect.innerHTML = `<option value="ALL">All Past Dates (${batches.length})</option>` +
+        batches.map(b => `<option value="${b}" ${currentFilter === b ? "selected" : ""}>Batch: ${b}</option>`).join("");
+
+      const rows = [];
+      for (const b of batches) {
+        if (currentFilter !== "ALL" && currentFilter !== b) continue;
+        for (const w of history[b]) {
+          rows.push({ ...w, batch: b });
+        }
+      }
+
+      if (!rows.length) {
+        historyBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#a79ec2;">No past winner history available yet.</td></tr>`;
+      } else {
+        historyBody.innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.batch}</td>
+            <td><strong>${r.customerName}</strong></td>
+            <td><strong style="color:#fde047;">${r.prize}</strong></td>
+            <td>${r.rank}</td>
+            <td><code>${r.ticketNumber}</code></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function startCountdown() {
+      setInterval(() => {
+        const now = new Date();
+        const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+        const target = new Date(ist);
+        target.setHours(16, 0, 0, 0);
+        if (ist >= target) target.setDate(target.getDate() + 1);
+
+        const diff = target - ist;
+        const hrs = String(Math.floor(diff / 3600000)).padStart(2, "0");
+        const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+        document.getElementById("drawTimer").innerText = `${hrs}:${mins}:${secs}`;
+        runRandomDrawIfDue();
+      }, 1000);
+    }
+
+    ensureCurrentBatch();
+    renderPoolCount();
+    syncAuthUI();
+    runRandomDrawIfDue();
+    startCountdown();
+  </script>
+</body>
+</html>
